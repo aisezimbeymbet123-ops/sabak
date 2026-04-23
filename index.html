@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Ұстаз Панелі 2.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <nav id="top-nav" class="hidden">
+            <button onclick="showSection('split')"><i class="fas fa-users-viewfinder"></i> Топқа бөлу</button>
+            <button onclick="showSection('group-eval')"><i class="fas fa-layer-group"></i> Топтық</button>
+            <button onclick="showSection('individual-eval')"><i class="fas fa-user-graduate"></i> Жеке</button>
+            <button onclick="showSection('reflection')"><i class="fas fa-comment-dots"></i> Рефлексия</button>
+            <button class="reset-btn" onclick="location.reload()"><i class="fas fa-sync"></i></button>
+        </nav>
+
+        <div id="setup-panel" class="main-card">
+            <div class="glass-header">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h2>ҰСТАЗ ПАНЕЛІ</h2>
+            </div>
+            <div class="form-body">
+                <p>Оқушылар есімдерін енгізіңіз:</p>
+                <textarea id="namesInput" placeholder="Арсен, Асель, Адият..."></textarea>
+                
+                <div class="settings-row">
+                    <div class="input-group">
+                        <label><i class="fas fa-house-chimney"></i> Топ саны:</label>
+                        <input type="number" id="groupCount" value="3" min="2" max="6">
+                    </div>
+                </div>
+                
+                <button class="start-button" onclick="initApp()">
+                    САПАРДЫ БАСТАУ <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="split-section" class="section hidden">
+            <div class="section-title"><i class="fas fa-map-location-dot"></i> АҚ АУЫЛДАРҒА ҚОНУ</div>
+            <div id="village-container" class="village-grid"></div>
+            <div class="center-btn">
+                <button class="action-btn" onclick="distributeGroups()">
+                    <i class="fas fa-dice"></i> АРАЛАСТЫРУ ЖӘНЕ БӨЛУ
+                </button>
+            </div>
+        </div>
+
+        <div id="group-eval-section" class="section hidden">
+            <div class="section-title"><i class="fas fa-trophy"></i> ТОПТЫҚ БӘЙГЕ</div>
+            <div id="group-tracks" class="tracks-list"></div>
+        </div>
+
+        <div id="individual-eval-section" class="section hidden">
+            <div class="section-title"><i class="fas fa-medal"></i> ЖЕКЕ ЖЕТІСТІКТЕР</div>
+            <div id="individual-tracks" class="tracks-list compact"></div>
+        </div>
+
+        <div id="reflection-section" class="section hidden">
+            <div class="section-title"><i class="fas fa-heart"></i> САБАҚҚА КЕРІ БАЙЛАНЫС</div>
+            <div class="reflect-container">
+                <div class="reflect-item v-green" onclick="addReflect('good')">
+                    <i class="fas fa-face-smile-beam"></i>
+                    <span>Түсіндім</span>
+                    <div class="badge" id="count-good">0</div>
+                </div>
+                <div class="reflect-item v-yellow" onclick="addReflect('query')">
+                    <i class="fas fa-face-thinking"></i>
+                    <span>Сұрағым бар</span>
+                    <div class="badge" id="count-query">0</div>
+                </div>
+                <div class="reflect-item v-red" onclick="addReflect('bad')">
+                    <i class="fas fa-face-frown-open"></i>
+                    <span>Түсінбедім</span>
+                    <div class="badge" id="count-bad">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
